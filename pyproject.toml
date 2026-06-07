@@ -1,0 +1,28 @@
+[project]
+name = "agentkit"
+version = "0.1.0"
+description = "A small tool-calling agent loop on llmkit: register tools, give them to the model, and let it reason and act (ReAct). Offline-testable via the mock provider."
+readme = "README.md"
+authors = [
+    { name = "mahiprime2001", email = "tarunmatta5669@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "llmkit",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+# Built on the llmkit engine part.
+[tool.uv.sources]
+llmkit = { git = "https://github.com/ifleonlabs/llmkit" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentkit"]
